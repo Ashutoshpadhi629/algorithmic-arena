@@ -2,12 +2,13 @@ import { ContestPointsTable } from "../../../components/ContestPointsTable";
 import { getContestPoints } from "../../db/contestPoints";
 
 export default async function Page({
-  params: { contestId },
+  params,
 }: {
-  params: {
+  params: Promise<{
     contestId: string;
-  };
+  }>;
 }) {
+  const { contestId } = await params;
   const { contestPoints, myPoints } = await getContestPoints(contestId, 1, 10);
 
   return (
