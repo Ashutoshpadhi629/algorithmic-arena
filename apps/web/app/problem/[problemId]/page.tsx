@@ -3,12 +3,13 @@ import { ProblemSubmitBar } from "../../../components/ProblemSubmitBar";
 import { getProblem } from "../../db/problem";
 
 export default async function ProblemPage({
-  params: { problemId },
+  params,
 }: {
-  params: {
+  params: Promise<{
     problemId: string;
-  };
+  }>;
 }) {
+  const { problemId } = await params;
   const problem = await getProblem(problemId);
 
   if (!problem) {

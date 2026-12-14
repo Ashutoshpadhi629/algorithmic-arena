@@ -1,12 +1,16 @@
-import { useParams } from "next/navigation";
 import { Contest } from "../../../components/Contest";
 
-export default function ContestPage({ params }: { params: { id: string } }) {
-  if (!params.id) {
+export default async function ContestPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!id) {
     return <div>Contest doesnt exist...</div>;
   }
 
-  return <Contest id={params.id} />;
+  return <Contest id={id} />;
 }
 
 export const dynamic = "force-dynamic";

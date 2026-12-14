@@ -27,7 +27,10 @@ interface User {
 }
 
 const generateJWT = async (payload: JWTPayload) => {
-  const secret = process.env.JWT_SECRET || "secret";
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT_SECRET environment variable is required");
+  }
 
   const jwk = await importJWK({ k: secret, alg: "HS256", kty: "oct" });
 
@@ -104,7 +107,7 @@ export const authOptions = {
       },
     }),
   ],
-  secret: process.env.NEXTAUTH_SECRET || "secr3t",
+  secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
     session: async ({ session, token }) => {
       const newSession: session = session as session;
